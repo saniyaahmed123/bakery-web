@@ -1,0 +1,1023 @@
+/* =========================================
+   1. RESET & BASE STYLES
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    overflow-x: hidden;
+    background-color: #fff;
+    color: #000;
+}
+
+/* =========================================
+   2. LAYOUT & GRID SYSTEM
+   ========================================= */
+/* Force the container to be wide for a luxury feel */
+.container.my-5, .container-fluid {
+    max-width: 100% !important;
+    padding: 0 20px !important;
+}
+
+/* The parent grid container */
+#productsGrid {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    margin: 0 -5px; /* Counteracts column padding for edge-to-edge look */
+}
+
+/* Mobile: 2 Cards (50% width) */
+#productsGrid .col {
+    flex: 0 0 50% !important;
+    max-width: 50% !important;
+    padding: 5px; /* Tight spacing between cards */
+    box-sizing: border-box;
+}
+
+/* Desktop: 4 Cards (25% width) */
+@media (min-width: 992px) {
+    #productsGrid .col {
+        flex: 0 0 25% !important;
+        max-width: 25% !important;
+        padding: 10px; /* Clean spacing on larger screens */
+    }
+}
+
+/* =========================================
+   3. THE PRODUCT CARD
+   ========================================= */
+.sharp-card {
+    text-decoration: none;
+    color: #000;
+    display: block;
+    width: 100%;
+}
+
+/* THE IMAGE WINDOW (Crucial for Aspect Ratio) */
+.img-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 0.75 / 1; /* Portrait fashion ratio */
+    overflow: hidden;
+    background-color: #f5f5f5;
+    margin-bottom: 12px;
+}
+
+.img-container img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Fills the square/rectangle regardless of source size */
+    transition: transform 1.2s cubic-bezier(0.2, 1, 0.3, 1), opacity 0.6s ease;
+}
+
+.base-img {
+    z-index: 1;
+}
+
+.hover-img {
+    z-index: 2;
+    opacity: 0;
+}
+
+/* HOVER ANIMATIONS */
+.sharp-card:hover .base-img {
+    transform: scale(1.1);
+    opacity: 0;
+}
+
+.sharp-card:hover .hover-img {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+/* =========================================
+   4. TYPOGRAPHY & INFO
+   ========================================= */
+.card-info {
+    text-align: center;
+    padding: 10px 0;
+}
+
+.item-title {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 5px;
+    line-height: 1.4;
+}
+
+.item-price {
+    display: block;
+    font-size: 14px;
+    color: #666;
+    font-weight: 400;
+}
+
+/* =========================================
+   5. INTERACTIVE ELEMENTS (BADGES/BUTTONS)
+   ========================================= */
+.badge-sale {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background-color: #000;
+    color: #fff;
+    padding: 5px 12px;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    z-index: 10;
+    letter-spacing: 1px;
+}
+
+.addtocart {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background-color: #000;
+    color: #fff;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.addtocart:hover {
+    background-color: #380414; /* Your brand maroon */
+    transform: scale(1.1);
+}
+
+/* =========================================
+   6. FILTERS (OFFCANVAS)
+   ========================================= */
+.custom-filter {
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1px;
+    border-radius: 0;
+    border: 1px solid #ddd;
+}
+
+.btn-dark {
+    border-radius: 0;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+option{
+    text-transform: uppercase;
+    font-weight: bold;
+}
+/* Sidebar General Styling */
+#sidebarFilters {
+    width: 320px;
+}
+
+/* Accordion Customization */
+.accordion-button {
+    font-size: 1.1rem;
+    padding: 1.25rem 1rem;
+    color: #000;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    border-bottom: 1px solid #eee;
+}
+
+.accordion-button:not(.collapsed) {
+    color: #380414; /* Your brand color */
+}
+
+/* Sub-menu items */
+.list-group-item {
+    font-size: 0.95rem;
+    transition: 0.2s;
+}
+
+.list-group-item:hover {
+    background-color: #f8f9fa;
+    padding-left: 3.5rem !important; /* Subtle slide effect */
+}
+
+.list-group-item a {
+    color: #666;
+    display: block;
+    width: 100%;
+}
+
+/* Removing default Bootstrap icons to match video style if preferred */
+.accordion-button::after {
+    background-size: 1rem;
+}/* --- General Page & Navbar Styles --- */
+body {
+    background-color: #fcfcfc;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.logo {
+    transition: transform 0.3s ease;
+}
+
+.nav-link {
+    font-weight: 500;
+    color: #333;
+    text-transform: uppercase;
+    font-size: 0.4rem;
+    letter-spacing: 1px;
+}
+
+.nav-link.active {
+    color: #380414 !important;
+    font-weight: 700;
+}
+
+/* --- Sidebar (Offcanvas) Styles --- */
+#sidebarFilters {
+    width: 350px;
+    border-right: none;
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.05);
+}
+
+.offcanvas-header {
+    padding: 1.5rem;
+}
+
+/* --- Accordion Customization --- */
+.accordion-item {
+    border: none !important;
+}
+
+.accordion-button {
+    background-color: transparent !important;
+    color: #1a1a1a !important;
+    padding: 1.25rem 1.5rem;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #f1f1f1 !important;
+    transition: all 0.3s ease;
+}
+
+/* Remove blue shadow on click */
+.accordion-button:focus {
+    box-shadow: none;
+}
+
+/* Change color when open */
+.accordion-button:not(.collapsed) {
+    color: #380414 !important;
+    background-color: #fdfdfd !important;
+}
+
+/* Nested Accordion Title */
+.small-title {
+    font-size: 0.85rem !important;
+    color: #555 !important;
+    font-weight: 500 !important;
+}
+
+/* Hide the arrow/chevron for links that aren't drop-downs (ABOUT US) */
+.no-chevron::after {
+    display: none !important;
+}
+
+/* --- Sub-menu Links --- */
+.filter-link {
+    text-decoration: none;
+    color: #777;
+    font-size: 0.88rem;
+    display: block;
+    transition: all 0.2s ease;
+}
+
+.filter-link:hover {
+    color: #380414;
+    padding-left: 8px; /* Subtle slide effect on hover */
+}
+
+.list-group-item {
+    background-color: transparent;
+    padding-left: 0;
+}
+
+/* --- Social Icons Footer --- */
+.social-icon {
+    transition: transform 0.3s ease, color 0.3s ease;
+    color: #444 !important;
+}
+
+.social-icon:hover {
+    transform: translateY(-3px);
+    color: #380414 !important;
+}
+
+/* --- Products Grid Spacing --- */
+#productsGrid {
+    padding-top: 20px;
+}
+
+/* Smooth Accordion Animation */
+.collapsing {
+    transition: height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Responsive adjust for smaller screens */
+@media (max-width: 576px) {
+    #sidebarFilters {
+        width: 85%;
+    }
+}
+.navbar{
+    background: #380414;
+    position:sticky;
+    top: 0;
+    z-index: 11;
+}
+body{
+    background: #FFFDF5;
+    position: relative;
+}
+*{
+    font-family: 'Poppins', sans-serif;
+    flood-color: white !important;
+}
+
+
+.nav-item .nav-link{
+    color: white !important;
+    font-size: 20px !important;
+}
+/* --- Sidebar (Offcanvas) Container --- */
+#sidebarFilters {
+    width: 350px;
+    border-right: none;
+    /* Adding a soft shadow for that premium feel when it slides out */
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.05);
+}
+
+/* Sidebar Header */
+#sidebarFilters .offcanvas-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #f1f1f1 !important;
+}
+
+#sidebarFilters .offcanvas-title {
+    color: #380414; /* Your brand maroon */
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+/* --- Accordion Customization (Sidebar Only) --- */
+#sidebarFilters .accordion-item {
+    border: none !important;
+    background-color: transparent;
+}
+
+#sidebarFilters .accordion-button {
+    background-color: transparent !important;
+    color: #1a1a1a !important;
+    padding: 1.25rem 1.5rem;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #dfdede !important;
+    box-shadow: none !important; /* Removes Bootstrap blue glow */
+    transition: all 0.3s ease;
+}
+
+/* Highlight the menu title when it is open */
+#sidebarFilters .accordion-button:not(.collapsed) {
+    color: #380414 !important;
+    font-weight: 700;
+}
+
+/* Secondary level (e.g., CLOTHES) */
+#sidebarFilters .small-title {
+    font-size: 0.85rem !important;
+    color: #666 !important;
+    font-weight: 500 !important;
+    padding-left: 2rem !important;
+}
+
+/* Items that are direct links (no dropdown arrow) */
+#sidebarFilters .no-chevron::after {
+    display: none !important;
+}
+
+/* --- Sub-menu Navigation Links --- */
+#sidebarFilters .filter-link {
+    text-decoration: none;
+    color: #888;
+    font-size: 0.88rem;
+    display: block;
+    padding: 5px 0;
+    transition: all 0.2s ease;
+}
+
+#sidebarFilters .filter-link:hover {
+    color: #380414;
+    padding-left: 5px; /* The "slide" effect from the video */
+}
+
+#sidebarFilters .list-group-item {
+    background-color: transparent;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+}
+
+/* --- Sidebar Footer (Social Icons) --- */
+#sidebarFilters .social-icon {
+    transition: transform 0.3s ease, color 0.3s ease;
+    color: #333 !important;
+    text-decoration: none;
+}
+
+#sidebarFilters .social-icon:hover {
+    transform: translateY(-3px);
+    color: #380414 !important;
+}
+
+/* Responsive adjustment for mobile */
+@media (max-width: 576px) {
+    #sidebarFilters {
+        width: 80%;
+    }
+}/* --- Navbar Link Sizing --- */
+.nav-item .nav-link {
+    color: white !important;
+    font-size: 15px !important; /* Adjusted from 20px to be smaller */
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding-left: 15px !important;
+    padding-right: 15px !important;
+    transition: opacity 0.3s ease;
+}
+
+.nav-item .nav-link:hover {
+    opacity: 0.8; /* Subtle feedback on hover */
+}
+
+/* Adjust the filter icon size to match the smaller text */
+.bi-filter.fs-3 {
+    font-size: 2.5rem !important;
+    color: white !important;
+    box-shadow: none !important;
+}
+/* Ensure Navbar items are small as requested */
+.nav-item .nav-link {
+    font-size: 14px !important;
+    letter-spacing: 1px;
+}
+
+/* Sidebar Specifics */
+#sidebarFilters .accordion-button {
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+#sidebarFilters .filter-link {
+    font-size: 0.8rem;
+    color: #666;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+#sidebarFilters .filter-link:hover {
+    color: #380414;
+    padding-left: 5px;
+}
+.filtericon{
+    background: black !important;
+}
+.filtericon:hover{
+    background: black !important;
+}
+.sharp-dropdown {
+    border-radius: 0; /* Makes it sharp like the image */
+    border: 1px solid #000;
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    background-color: #fff;
+    text-transform: capitalize;
+}
+
+.sharp-dropdown:hover, .sharp-dropdown:focus {
+    background-color: #f8f9fa;
+    color: #000;
+    border-color: #000;
+    box-shadow: none;
+}
+
+.dropdown-menu {
+    border-radius: 0;
+    margin-top: -1px !important; /* Overlaps border for a seamless look */
+}
+
+.dropdown-item:active {
+    background-color: #000;
+}
+/* Container for the dropdown */
+.custom-brand-dropdown {
+    min-width: 200px;
+}
+
+/* The actual button box */
+.custom-brand-dropdown .btn {
+    border: 1px solid #000 !important; /* Thin black border */
+    border-radius: 0 !important;      /* Sharp corners */
+    padding: 10px 20px;
+    font-size: 14px;
+    background-color: #fff;
+    width: 100%;
+    text-align: left;
+    transition: all 0.2s ease;
+}
+
+/* Hover effect for the box */
+.custom-brand-dropdown .btn:hover {
+    background-color: #fcfcfc;
+}
+
+/* The dropdown list items */
+.custom-brand-dropdown .dropdown-menu {
+    border: 1px solid #000;
+    border-radius: 0;
+    padding: 0;
+    margin-top: 5px !important;
+}
+
+.custom-brand-dropdown .dropdown-item {
+    padding: 10px 20px;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.custom-brand-dropdown .dropdown-item:hover {
+    background-color: #f1f1f1;
+}
+
+/* Customizing the arrow */
+.custom-brand-dropdown .dropdown-toggle::after {
+    display: none; /* Hide default bootstrap arrow to use our Icon */
+}
+/* Container width to prevent jumping when text changes */
+.custom-sort-dropdown {
+    min-width: 220px;
+}
+
+/* The Button Box */
+.custom-sort-dropdown .btn {
+    border: 1px solid #e1e1e1 !important; /* Light grey border like the image */
+    border-radius: 0 !important;          /* Sharp corners */
+    padding: 12px 20px;
+    font-size: 15px;
+    background-color: #fff;
+    width: 100%;
+    text-align: left;
+    color: #333;
+    transition: border-color 0.2s;
+}
+
+.custom-sort-dropdown .btn:hover, 
+.custom-sort-dropdown .btn:focus {
+    border-color: #a8a8a8 !important; /* Darken on hover */
+    background-color: #fff;
+}
+
+/* Removing default Bootstrap arrow */
+.custom-sort-dropdown .dropdown-toggle::after {
+    display: none;
+}
+
+/* Dropdown Menu Styling */
+.custom-sort-dropdown .dropdown-menu {
+    border: 1px solid #e1e1e1;
+    border-radius: 0;
+    margin-top: 2px !important;
+}
+
+.custom-sort-dropdown .dropdown-item {
+    font-size: 14px;
+    padding: 10px 20px;
+}
+
+.custom-sort-dropdown .dropdown-item:hover {
+    background-color: #f8f8f8 !important;
+}.custom-sort-dropdown .btn {
+    border: 1px solid #e1e1e1 !important; /* Matches your screenshot exactly */
+    border-radius: 0 !important;
+    padding: 10px 20px;
+    font-size: 14px;
+    background-color: #fff !important;
+    min-width: 180px;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.custom-sort-dropdown .btn:hover {
+    border-color: #cacaca !important;
+    background-color: #fff !important;
+}
+
+/* Remove the default Bootstrap arrow since we have the Bi-Icon */
+.custom-sort-dropdown .dropdown-toggle::after {
+    display: none;
+}
+
+.custom-sort-dropdown .dropdown-menu {
+    border-radius: 0;
+    border: 1px solid #e1e1e1 !important;
+}
+
+.custom-sort-dropdown .dropdown-item {
+    font-size: 13px;
+    padding: 8px 20px;
+    text-transform: uppercase;
+}
+.custom-sort-dropdown .btn {
+    border: 1px solid #121212 !important; /* Bold, thin black border */
+    border-radius: 0 !important;          /* Sharp corners required */
+    padding: 12px 20px;
+    font-size: 15px;
+    background-color: #fff;
+    min-width: 220px;
+    color: #121212;
+    letter-spacing: 0.5px;
+}
+
+.custom-sort-dropdown .btn:hover {
+    background-color: #fff;
+    box-shadow: inset 0 0 0 0.5px #ffffff; /* "Bold" effect on hover without shifting pixels */
+}
+
+/* Hide default Bootstrap arrow */
+.custom-sort-dropdown .dropdown-toggle::after {
+    display: none;
+}
+
+/* Dropdown Menu Styling */
+.custom-sort-dropdown .dropdown-menu {
+    border: 1px solid #bbbbbb;
+    border-radius: 0;
+    margin-top: 2px !important;
+    padding: 0;
+}
+
+.custom-sort-dropdown .dropdown-item {
+    padding: 10px 20px;
+    font-size: 14px;
+    text-transform: uppercase; /* Standard for fashion brands */
+}
+
+.custom-sort-dropdown .dropdown-item:hover {
+    background-color: #f8f8f8;
+    text-decoration: underline;
+}
+.custom-sort-dropdown .btn {
+    border: 1px solid #c8c8c8 !important; /* Sharp black border */
+    border-radius: 0 !important;          /* No rounded corners */
+    padding: 10px 20px;
+    background-color: #fff;
+    min-width: 210px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 15px;
+}
+
+/* Remove default Bootstrap caret */
+.custom-sort-dropdown .dropdown-toggle::after {
+    display: none;
+}
+
+.custom-sort-dropdown .dropdown-item {
+    font-size: 14px;
+    text-transform: uppercase;
+    padding: 8px 20px;
+}
+/* Container for the dropdown */
+.custom-sort-dropdown {
+    display: flex;
+    justify-content: flex-end; /* Aligns to the right side */
+    margin-bottom: 0rem;
+}
+
+/* The Button itself */
+.custom-sort-dropdown .btn {
+    border: 1px solid #e4e4e4 !important; /* Sharp black border */
+    border-radius: 0 !important;          /* No rounded corners */
+    padding: 10px 20px;
+    background-color: #fff;
+    min-width: 200px;
+    font-family: inherit;
+    font-size: 15px;
+    color: #121212;
+}
+
+/* Remove Bootstrap's default arrow */
+.custom-sort-dropdown .dropdown-toggle::after {
+    display: none;
+}
+
+/* Style the Dropdown Menu */
+.custom-sort-dropdown .dropdown-menu {
+    border: 1px solid #121212;
+    border-radius: 0;
+    margin-top: -1px !important;
+}
+
+.custom-sort-dropdown .dropdown-item {
+    font-size: 14px;
+    padding: 8px 20px;
+    text-transform: uppercase;
+}
+
+.custom-sort-dropdown .dropdown-item:hover {
+    background-color: #f8f8f8;
+    text-decoration: underline;
+}
+.main-image img{
+    width:  90%;
+    max-height: auto;
+}
+.product-details{
+    margin-left: 0 !important;
+}
+.thumbnails img{
+    width: 200px !important;
+}
+.accordion-item{
+    background: transparent;
+}
+.accordion-header{
+    background: transparent;
+    border: 1px solid black;
+}
+.accordion-button:focus{
+    background: transparent;
+}
+label{
+    font-size: 15px !important;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+input, textarea{
+    background: #f6f6f6;
+    border: 1px solid black !important;
+    border-radius: 0px !important;
+}
+input, textarea:focus{
+    background: #f6f6f6;
+    border: 1px solid black !important;
+    border-radius: 0px !important;
+    outline: #1a1a1a;
+}
+/* --- KILL BOOTSTRAP BLUE FOCUS SHADOWS --- */
+input:focus, 
+textarea:focus, 
+select:focus, 
+.btn:focus, 
+.accordion-button:focus,
+.dropdown-toggle:focus {
+    outline: none !important;
+    box-shadow: none!important;
+    border-color: #121212 !important; /* Keeps border sharp black on focus */
+}
+
+/* Specific fix for the Contact Form/Inputs */
+input.form-control:focus, 
+textarea.form-control:focus {
+    background-color: #f6f6f6; /* Keeps your light grey background */
+    border: 1px solid #121212 !important;
+}
+
+/* Ensure buttons don't show a ring when clicked */
+.btn-check:focus + .btn, 
+.btn:active:focus {
+    box-shadow: none !important;
+}
+.submit{
+    border-radius: 0 !important;
+    border: none;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1px;
+    ;
+}
+/* --- SUBMIT BUTTON STYLING --- */
+.submit {
+    background-color: #000;
+    color: #fff;
+    border-radius: 0 !important;
+    border: none;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 2px;
+    padding: 12px 10px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.submit:hover {
+    background-color: #380414; /* Your brand maroon */
+    color: #fff;
+}
+
+.submit:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* --- FORM SPACING REFINEMENT --- */
+.mb-3 label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #121212;
+}
+
+input, textarea {
+    padding: 12px 15px;
+    width: 100%;
+}
+input:focus, 
+textarea:focus {
+    background-color: #fff !important;
+    border: 1px solid #000 !important;
+    /* Soft, sophisticated shadow instead of a blue glow */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+    outline: none !important;
+    transition: all 0.2s ease-in-out;
+}
+/* --- EDITORIAL BACK BUTTON --- */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+    font-weight: bolder;
+    background: #000;
+    padding: 10px;
+
+}
+
+.back-link i {
+    font-size: 20px; /* Larger icon, but thin stroke */
+    line-height: 0;
+}
+
+/* Interaction: Arrow slides left and color changes to your brand maroon */
+
+
+
+.btn{
+    background:black  !important;
+}
+/* Container must be relative so the button can be absolute */
+.img-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.img-atc-btn {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    width: 38px;
+    height: 38px;
+    background-color: #fff;
+    color: #000;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 15;
+    /* Luxury shadow for depth */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    /* Initially slightly hidden for a hover effect if desired */
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.img-atc-btn i {
+    font-size: 24px;
+    line-height: 0;
+}
+
+/* Show button when the card is hovered */
+.sharp-card:hover .img-atc-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hover state for the button itself */
+.img-atc-btn:hover {
+    background-color: #000;
+    color: #fff;
+    transform: scale(1.1);
+}
+CSS
+/* Remove borders and rounded corners so they join perfectly */
+.card {
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important; /* Ensure no extra margins are sneaking in */
+}
+
+.card-img-top {
+    border-radius: 0 !important;
+    height: 250px;
+    object-fit: cover;
+}/* --- HERO VIDEO SECTION --- */
+/* --- NAVBAR CONTAINER --- */
+.navbar {
+    background: #380414 !important; /* Brand Maroon from Product Page */
+    position: sticky !important;    /* Makes it stay at the top */
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 10px 0;
+    border-radius: 0 !important;    /* Removes the "Pill" shape for a sharp look */
+}
+
+/* --- LOGO & BRANDING --- */
+.navbar-brand img.logo {
+    height: 50px;
+    width: auto;
+    filter: brightness(0) invert(1); /* Optional: makes logo white to pop on maroon */
+    animation: fadeIn 1s ease forwards;
+}
+from {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+to {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+.navbar-brand-text {
+    margin-left: 10px;
+    font-family: 'Handwritten', cursive;
+    font-size: 24px;
+    color: white !important;
+    text-transform: capitalize;
+    font-weight: bolder;
+}
+
+/* --- NAVIGATION LINKS --- */
+.nav-item .nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-size: 14px !important;      /* Elegant, small sizing from product code */
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: 0.3s ease;
+}
+
+.nav-link.active, 
+.nav-link:hover {
+    color: #ffffff !important;
+    opacity: 1;
+}
+
+/* --- MOBILE TOGGLER --- */
+.navbar-toggler {
+    filter: invert(1); /* Makes the hamburger icon white */
+}
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0px); }
+}
+
+.navbar-brand img {
+    animation: float 3s ease-in-out infinite;
+    display: inline-block; /* Required for transform to work well */
+}

@@ -1,0 +1,365 @@
+/* 1. FONT DECLARATION */
+@font-face {
+    font-family: 'Handwritten';
+    src: url('https://fonts.gstatic.com/s/indieflower/v17/m8JVjfNVeKWVnh3QMuKkFcZVaUuH99GUDg.woff2') format('woff2');
+}
+/* 1. FONT DECLARATION */
+@font-face {
+    font-family: 'card-title';
+    src: url('NongkrongDemo-zrqla.ttf') format('woff2');
+}
+
+/* 2. GLOBAL STYLES */
+* {
+    font-family: 'Handwritten', cursive;
+    box-sizing: border-box;
+}
+
+body,.cont-fluid {
+    background-color: #ffeed8;
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23d4a373' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E");
+}
+
+/* 3. NAVIGATION */
+.navbar {
+    background: #ab9078 !important;
+    position: fixed;
+    top: 2%;
+    right: 10%;
+    left: 10%;
+    border-radius: 40px;
+    z-index: 11;
+    padding: 5px 20px;
+    margin-bottom: 20px !important;
+}
+
+.navbar-brand img {
+    height: 55px;
+
+}
+
+.nav-item .nav-link {
+    color: white !important;
+    font-size: 20px;
+}
+
+/* 4. CARDS & HOVER LOGIC */
+.card {
+   background-color: #dacbbf;
+    width: 350px !important;
+    height: 450px;
+    border: none;
+    transition: 0.5s ease;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    
+        border-radius: 0px;
+}
+.card-body{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.card-img-top {
+    height: 300px;
+    position: relative;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+/* Image stacking for hover effect */
+.card-img-top img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: opacity 0.4s ease;
+}
+
+.hover-img {
+    opacity: 0;
+    z-index: 2;
+}
+
+.base-img {
+    z-index: 1;
+}
+
+.card:hover .hover-img {
+    opacity: 1;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* 5. LOGO SLIDER */
+.logos {
+    overflow: hidden;
+    padding: 60px 0;
+    white-space: nowrap;
+    position: relative;
+}
+
+.logo-slide {
+    display: inline-block;
+    animation: 35s slide infinite linear;
+}
+
+.logo-slide img {
+    width: 250px;
+    height: 100px;
+    margin: 0 40px;
+}
+
+@keyframes slide {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-100%);
+    }
+}
+
+.logos:hover .logo-slide {
+    animation-play-state: paused;
+}
+
+/* 6. CAROUSEL & ANIMATIONS */
+.carousel-item.active img {
+    animation: slowZoom 5s linear forwards;
+}
+
+@keyframes slowZoom {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.05);
+    }
+}
+
+.carousel-item.active .carousel-caption h5 {
+    animation: fadeInUp 1s ease-out;
+}
+
+.carousel-item.active .carousel-caption p {
+    animation: fadeInUp 1.5s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 7. BUTTONS */
+.btn {
+   background-color: #380414;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    font-size: medium;
+    border-radius: 15px;
+}
+.btn1 {
+   background-color: #380414;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    font-size: medium;
+    border-radius: 21px;
+}
+
+.btn:hover {
+    opacity: 0.8;
+ 
+       box-shadow: 0px 0px 10px #380414;
+}
+
+.navbar-brand-text {
+    display: inline-block;
+    margin-left: 10px;
+    font-family: 'card-title', cursive;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 24px;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    font-weight: bolder;
+}
+
+.hero-video-container {
+    position: relative;
+    width: 90%;
+    top: 80px;
+    height: 550px !important;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    margin: 20px auto 0 auto;
+    overflow: hidden;
+    display: block;
+    margin-bottom: 100px !important;
+}
+
+.bg-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+     object-fit: cover;
+    object-position: bottom; 
+
+}
+
+footer {
+    position: absolute;
+    background-color: #ab9078;
+    color: white;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px !important;
+   
+    right: 0;
+    left: 0;
+}
+
+.card-title {
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+    font-weight: 500; /* Makes handwritten fonts look less "thin" */
+}
+/* 1. YOUR FONT DECLARATION */
+@font-face {
+    font-family: 'card-title';
+    src: url('NongkrongDemo-zrqla.ttf') format('truetype'); /* Note: .ttf is usually 'truetype' */
+}
+
+/* 2. APPLYING IT TO THE CARD BODY */
+.card-body {
+    text-align: center;
+    padding: 10px;
+}
+
+/* Apply your custom font to everything inside */
+.card-title, 
+.card-price, 
+.card-action {
+    font-family: 'card-title', cursive !important;
+    color: #380414; /* Matches your brand maroon */
+}
+
+.card-title {
+    font-size: 25px; /* Custom fonts like this usually need to be a bit larger */
+    margin-bottom: 5px;
+    margin-top: 10px;
+}
+
+.price {
+    font-size: 20px;
+    margin-bottom: 5px;
+    font-family: cursive;
+    margin-top: 5px;
+}
+
+.card-action {
+    text-decoration: none;
+    font-size: 12px;
+    border-bottom: 1px solid #380414;
+    padding-bottom: 2px;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.card-action:hover {
+    transform: scale(1.1);
+    color: #000;
+}
+hr{
+    width: 50%;
+    border: 1px solid #380414;
+    margin: 0;
+}
+.card-category {
+   margin: 0;
+}
+/* HTML: <div class="ribbon">Your text content</div> */
+.ribbon {
+  font-size: 28px;
+  font-weight: bold;
+  color: #fff;
+}
+.ribbon {
+  --f: .5em; /* control the folded part*/
+  --r: .8em; /* control the ribbon shape */
+  
+  position: absolute;
+  bottom: 20px;
+  right: calc(-1*var(--f));
+  padding-inline: .25em;
+  line-height: 1.8;
+  background-color: #ab9078;
+  border-top: var(--f) solid #0005;
+  border-left: var(--r) solid #0000;
+  clip-path: 
+    polygon(0 100%,100% 100%,100% var(--f),calc(100% - var(--f)) 0,
+      calc(100% - var(--f)) var(--f),0 var(--f),
+      var(--r) calc(50% + var(--f)/2));
+}
+.card{
+    overflow: visible;
+}
+.card-cont{
+    width: 80% !important;
+
+    margin-top: 100px !important;
+}
+.card-link{
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #f3f3f3; /* Matches your brand maroon */
+    text-transform: uppercase;
+
+}
+.card:hover{
+    box-shadow: 0px 0px 15px #444444;
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+.navbar-brand img {
+    animation: pulse 2s infinite;
+}
+#error-container {
+    background-color:white !important;
+    border: none;
+    width: 70% !important;
+    margin: 130px auto;
+    padding: 0px;
+    border-radius: 15px;
+    box-shadow: none;
+    transform: perspective();
+}
+
+.fs-5{
+    font-family: cursive;
+}
+.reload-btn{
+    font-family:  cursive !important;
+}
